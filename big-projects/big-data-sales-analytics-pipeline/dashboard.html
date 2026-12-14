@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Big Data Sales Analytics — Dashboard</title><style>
+body{background:#171310;color:#f3e9dc;font-family:system-ui,sans-serif;margin:0;padding:32px}
+h1{color:#e8a04c} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.kpi{background:#241d17;border:1px solid #4a3826;border-radius:14px;padding:18px}
+.kpi-num{font-size:28px;font-weight:700;color:#f0b269} .kpi-label{opacity:.75;font-size:13px}
+section{margin-top:36px} .chart{width:100%;background:#241d17;border-radius:14px}
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.bar-label{width:130px} .bar-track{flex:1;background:#33291f;border-radius:6px;height:20px}
+.bar{height:100%;border-radius:6px} .bar-val{width:110px;text-align:right}
+table{border-collapse:collapse} td{padding:6px 18px 6px 0;border-bottom:1px solid #4a3826}
+</style></head><body>
+<h1>📊 Big Data Sales Analytics Dashboard</h1>
+<p>By Harish Kumar P · 118,756 clean orders from 121,842 raw rows</p>
+<div class="grid">
+<div class="kpi"><div class="kpi-num">₹374.7 Cr</div><div class="kpi-label">Total Revenue</div></div>
+<div class="kpi"><div class="kpi-num">₹136.8 Cr</div><div class="kpi-label">Total Profit (36.52%)</div></div>
+<div class="kpi"><div class="kpi-num">118,756</div><div class="kpi-label">Orders</div></div>
+<div class="kpi"><div class="kpi-num">₹31,551</div><div class="kpi-label">Avg Order Value</div></div>
+<div class="kpi"><div class="kpi-num">8,000</div><div class="kpi-label">Customers</div></div>
+<div class="kpi"><div class="kpi-num">Electronics</div><div class="kpi-label">Top Category · West region</div></div>
+</div>
+<section><h2>Revenue Trend &amp; Forecast</h2><svg viewBox="0 0 900 260" class="chart"><polyline points="30,151 59,230 88,209 117,215 146,156 175,200 204,176 233,181 262,207 291,30 320,81 349,57 378,151 407,224 436,202 464,185 493,154 522,144 551,188 580,156 609,145 638,60 667,72 696,70" fill="none" stroke="#e08a3c" stroke-width="3"/><polyline points="696,70 725,90 754,87 783,85 812,83 841,80 870,78" fill="none" stroke="#4cc3ff" stroke-width="3" stroke-dasharray="7 5"/><text x="30" y="20" fill="#f3e9dc">Monthly revenue (solid) · 6-month forecast (dashed)</text></svg></section>
+<section><h2>Revenue by Category</h2><div class="bar-row"><span class="bar-label">Electronics</span><div class="bar-track"><div class="bar" style="width:100.0%;background:#e08a3c"></div></div><span class="bar-val">₹190.48 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Furniture</span><div class="bar-track"><div class="bar" style="width:72.7%;background:#e08a3c"></div></div><span class="bar-val">₹138.40 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Sports</span><div class="bar-track"><div class="bar" style="width:10.9%;background:#e08a3c"></div></div><span class="bar-val">₹20.76 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Clothing</span><div class="bar-track"><div class="bar" style="width:10.5%;background:#e08a3c"></div></div><span class="bar-val">₹19.94 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Groceries</span><div class="bar-track"><div class="bar" style="width:2.7%;background:#e08a3c"></div></div><span class="bar-val">₹5.11 Cr</span></div></section>
+<section><h2>Revenue by Region</h2><div class="bar-row"><span class="bar-label">West</span><div class="bar-track"><div class="bar" style="width:100.0%;background:#4cc3ff"></div></div><span class="bar-val">₹75.75 Cr</span></div>
+<div class="bar-row"><span class="bar-label">North</span><div class="bar-track"><div class="bar" style="width:98.6%;background:#4cc3ff"></div></div><span class="bar-val">₹74.67 Cr</span></div>
+<div class="bar-row"><span class="bar-label">South</span><div class="bar-track"><div class="bar" style="width:98.2%;background:#4cc3ff"></div></div><span class="bar-val">₹74.35 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Central</span><div class="bar-track"><div class="bar" style="width:95.4%;background:#4cc3ff"></div></div><span class="bar-val">₹72.23 Cr</span></div>
+<div class="bar-row"><span class="bar-label">East</span><div class="bar-track"><div class="bar" style="width:94.6%;background:#4cc3ff"></div></div><span class="bar-val">₹71.63 Cr</span></div>
+<div class="bar-row"><span class="bar-label">Unknown</span><div class="bar-track"><div class="bar" style="width:8.0%;background:#4cc3ff"></div></div><span class="bar-val">₹6.05 Cr</span></div></section>
+<section><h2>Customer Segments (RFM)</h2><div class="grid"><div class="kpi"><div class="kpi-num">743</div><div class="kpi-label">Champions</div></div><div class="kpi"><div class="kpi-num">3,220</div><div class="kpi-label">Loyal</div></div><div class="kpi"><div class="kpi-num">1</div><div class="kpi-label">At Risk</div></div><div class="kpi"><div class="kpi-num">4,036</div><div class="kpi-label">Regular</div></div></div></section>
+<section><h2>Next 6 Months Forecast</h2><table><tr><td>2025-01</td><td>₹18.22 Cr</td></tr><tr><td>2025-02</td><td>₹18.31 Cr</td></tr><tr><td>2025-03</td><td>₹18.41 Cr</td></tr><tr><td>2025-04</td><td>₹18.50 Cr</td></tr><tr><td>2025-05</td><td>₹18.60 Cr</td></tr><tr><td>2025-06</td><td>₹18.70 Cr</td></tr></table></section>
+</body></html>

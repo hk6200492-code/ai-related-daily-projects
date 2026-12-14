@@ -1,0 +1,5 @@
+order_id,order_date,customer_id,region,category,product,channel,quantity,unit_price,discount_pct,cost_price
+ORD-000001,2023-10-09,CUST-4468,North,electronics,Laptop,Wholesale,3,48723.03,0,35819.56
+ORD-000002,2024-07-28,CUST-4465,West,Sports,Cricket Bat,Retail Store,4,3862.29,15,2751.77
+ORD-000003,2024-12-15,CUST-0838,North,Electronics,Smartphone,Wholesale,1,20357.92,0,15082.64
+ORD-000004,2024-04-15,CUST-3101,North,Clothing,T-Shirt,Marketplace,3,932.87,25,740.03
