@@ -16,6 +16,16 @@ NLP, dashboards and data projects. No copy-paste — each day builds something n
 | 01 | [Resume Skill Extractor](day-01-resume-skill-extractor/) | NLP | Extracts skills from resume text and scores job-description match % |
 | 02 | [Customer Churn Predictor](day-02-customer-churn-predictor/) | ML Classification | Logistic regression from scratch predicts churn risk (81% accuracy) |
 
+## 🔥 Progress Tracker
+
+| Day | Project | Theme | Status |
+|-----|---------|-------|--------|
+| 01 | Resume Skill Extractor | NLP | ✅ Done |
+| 02 | Customer Churn Predictor | ML Classification | ✅ Done |
+| 03 | Sentiment Analyzer | NLP | ⏳ Next |
+
+**Streak:** 2 days · **Goal:** 30 days — see [ROADMAP.md](ROADMAP.md)
+
 ## 🛠 Stack
 Python · SQL · Pandas · NumPy · Hadoop · Apache Spark · Machine Learning · LLMs (Ollama)
 
