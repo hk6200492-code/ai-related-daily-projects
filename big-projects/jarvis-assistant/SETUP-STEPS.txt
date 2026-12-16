@@ -1,0 +1,39 @@
+JARVIS SETUP - SIMPLE STEPS FOR HARISH
+=====================================
+
+1. Install Python from https://www.python.org/downloads/
+   IMPORTANT: tick "Add python.exe to PATH" on first screen.
+
+2. Unzip jarvis-assistant.zip.
+   Example place: C:\Users\YourName\jarvis-assistant
+
+3. Open the jarvis-assistant folder.
+   Click the address bar at top, type: cmd
+   Press Enter. Black window opens.
+
+4. In black window, type this and press Enter:
+   pip install -r requirements.txt
+   Wait until it finishes (2-5 minutes).
+
+5. Allow camera and microphone:
+   Windows Settings > Privacy & security > Camera > allow desktop apps
+   Windows Settings > Privacy & security > Microphone > allow desktop apps
+
+6. Start JARVIS. Type:
+   python main.py
+
+7. Say: "jarvis what is the time"
+   Or type commands if mic does not work.
+
+8. Try motion detection. Type:
+   start motion detection
+   Camera window opens. Move your hand. Green box + alert + snapshot saved.
+   Press Q in camera window to stop.
+
+9. Type help to see all commands.
+   Type exit to close JARVIS.
+
+IF SOMETHING FAILS:
+- No mic / PyAudio error: type  python main.py --text   (typing mode, always works)
+- Camera not found: close other camera apps, check Privacy settings.
+- python not recognized: reinstall Python with PATH tick, or use  py main.py
