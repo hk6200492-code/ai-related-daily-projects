@@ -29,6 +29,8 @@ HELP = """Commands you can say or type:
 - weather             (needs API key, placeholder for now)
 - screenshot
 - start motion detection
+- start gesture control   (hand gestures control mouse)
+- stop gesture control
 - help
 - exit / quit / bye"""
 
@@ -40,6 +42,7 @@ class CommandHandler:
         self.open_browser = open_browser
         self.should_exit = False
         self.start_motion = False
+        self.start_gestures = False
 
     def handle(self, raw):
         text = (raw or "").strip().lower()
@@ -51,6 +54,12 @@ class CommandHandler:
             return f"Goodbye {self.user}. JARVIS shutting down."
         if text in ("help", "commands", "what can you do"):
             return HELP
+        if "gesture" in text and ("stop" in text or "off" in text or "end" in text):
+            return "Gesture control stops with a fist, Q in the camera window, or moving cursor to a screen corner."
+        if "gesture" in text and ("start" in text or "control" in text or "mouse" in text or "hand" in text):
+            self.start_gestures = True
+            return ("Starting gesture control. Point to move, pinch to click, hold pinch to drag, "
+                    "two fingers to scroll, open palm to pause, fist to stop.")
         if "motion" in text and ("start" in text or "detect" in text or "camera" in text):
             self.start_motion = True
             return "Starting motion detection. Camera window will open; press Q to stop."

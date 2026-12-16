@@ -1,1 +1,28 @@
-{"assistant_name":"JARVIS","motion":{"camera_index":0,"cooldown_seconds":5,"min_area":500,"save_snapshots":true,"sensitivity":25,"show_window":true,"snapshot_dir":"data/snapshots"},"notes_file":"data/notes.json","user_name":"Harish","voice_rate":175,"voice_volume":0.9,"wake_word":"jarvis"}
+{
+  "assistant_name": "JARVIS",
+  "motion": {
+    "camera_index": 0,
+    "cooldown_seconds": 5,
+    "min_area": 500,
+    "save_snapshots": true,
+    "sensitivity": 25,
+    "show_window": true,
+    "snapshot_dir": "data/snapshots"
+  },
+  "notes_file": "data/notes.json",
+  "user_name": "Harish",
+  "voice_rate": 175,
+  "voice_volume": 0.9,
+  "wake_word": "jarvis",
+  "gestures": {
+    "camera_index": 0,
+    "sensitivity": 1.4,
+    "pinch_threshold": 0.35,
+    "smoothing": 1.0,
+    "smoothing_beta": 0.02,
+    "margin": 0.15,
+    "scroll_speed": 900,
+    "drag_hold_seconds": 0.35,
+    "show_window": true
+  }
+}
