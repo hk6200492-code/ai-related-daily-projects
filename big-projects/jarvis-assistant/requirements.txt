@@ -1,0 +1,8 @@
+# Optional packages for full voice + motion features.
+# Core text mode works with Python standard library only.
+SpeechRecognition>=3.10
+PyAudio>=0.2.14
+pyttsx3>=2.90
+opencv-python>=4.8
+psutil>=5.9
+pyautogui>=0.9.54
