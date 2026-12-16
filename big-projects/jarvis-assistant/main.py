@@ -9,6 +9,7 @@ Modes:
   python main.py --motion-test  check camera/OpenCV, run 10 seconds
   python main.py --gestures     hand-gesture virtual mouse
   python main.py --gesture-test synthetic gesture logic test, no camera
+  python main.py --voice-test   speak a test phrase, check spoken voice
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +25,7 @@ def load_config():
         with open("config.json", encoding="utf-8") as f:
             return json.load(f)
     except Exception:
-        return {"user_name": "Harish", "wake_word": "jarvis"}
+        return {"user_name": "Harish", "wake_word": "jarvis", "voice_out": True}
 
 def greet(speaker, config):
     from datetime import datetime
@@ -91,10 +92,25 @@ def main():
     p.add_argument("--gestures", action="store_true", help="hand-gesture virtual mouse")
     p.add_argument("--gesture-test", action="store_true", help="synthetic gesture test, no camera")
     p.add_argument("--no-voice-out", action="store_true", help="disable text-to-speech")
+    p.add_argument("--voice-test", action="store_true",
+                   help="speak a test phrase and report whether voice played")
     args = p.parse_args()
     config = load_config()
+    # Spoken replies are ON by default (config "voice_out": true).
+    # --no-voice-out or "voice_out": false turns them off; --demo stays quiet.
+    voice_out = bool(config.get("voice_out", True)) and not args.no_voice_out
     speaker = Speaker(config.get("voice_rate", 175), config.get("voice_volume", 0.9),
-                      enabled=not (args.no_voice_out or args.demo))
+                      enabled=voice_out and not args.demo)
+    if args.voice_test:
+        # A voice test always attempts speech unless explicitly disabled
+        # with --no-voice-out, even if config voice_out is false.
+        test_speaker = Speaker(config.get("voice_rate", 175),
+                               config.get("voice_volume", 0.9),
+                               enabled=not args.no_voice_out)
+        if args.no_voice_out:
+            print("JARVIS: voice test skipped (--no-voice-out given).")
+            return 0
+        return 0 if test_speaker.voice_test() else 1
     greet(speaker, config)
     if args.gesture_test:
         print(run_gesture_test()); return 0

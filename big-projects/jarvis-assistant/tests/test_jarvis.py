@@ -4,8 +4,10 @@ from modules.commands import CommandHandler
 from modules.motion import frame_diff_score, is_motion
 from modules.notes import NotesStore
 from modules.gestures import (classify_gesture, synthetic_landmarks, pinch_ratio,
+                              mediapipe_solutions_error, GESTURE_PIP_COMMAND,
                               is_pinch, fingers_up, ExponentialSmoother, OneEuroFilter,
                               CursorSmoother, map_to_screen, run_gesture_test)
+from modules.voice import Speaker, _powershell_speech_command
 
 class TestCommands(unittest.TestCase):
     def setUp(self):
@@ -89,6 +91,25 @@ class TestGestures(unittest.TestCase):
         # clamped inside screen
         ex, ey = map_to_screen(0.0, 1.0, 1920, 1080, sensitivity=3.0)
         self.assertTrue(0 <= ex < 1920 and 0 <= ey < 1080)
+    def test_mediapipe_without_solutions_friendly_error(self):
+        class FakeMP:  # MediaPipe 0.10.30+ / 1.x: no .solutions at all
+            __version__ = "1.0.1"
+        msg = mediapipe_solutions_error(FakeMP())
+        self.assertIn("too new", msg)
+        self.assertIn('mediapipe==0.10.21', msg)
+        self.assertIn(GESTURE_PIP_COMMAND, msg)
+    def test_mediapipe_with_solutions_ok(self):
+        class Hands: pass
+        class Solutions: hands = type("H", (), {"Hands": Hands})
+        class FakeMP:
+            __version__ = "0.10.21"
+            solutions = Solutions()
+        self.assertIsNone(mediapipe_solutions_error(FakeMP()))
+    def test_requirements_pin_mediapipe(self):
+        req = open(os.path.join(os.path.dirname(__file__), "..", "requirements.txt")).read()
+        self.assertIn("mediapipe==0.10.21", req)
+        self.assertIn("numpy==1.26.4", req)
+        self.assertIn("opencv-python==4.9.0.80", req)
     def test_synthetic_selftest(self):
         self.assertIn("Gesture logic OK", run_gesture_test())
 
@@ -102,6 +123,91 @@ class TestNotes(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         store = NotesStore(os.path.join(tmp, "n.json"))
         self.assertIn("no notes", store.list_notes())
+
+class _FakeVoice:
+    def __init__(self, vid, name, languages=None):
+        self.id = vid; self.name = name; self.languages = languages or []
+
+class _FakeEngine:
+    def __init__(self, fail=False):
+        self.fail = fail; self.props = {}; self.said = []; self.ran = False; self.stopped = False
+    def setProperty(self, key, value): self.props[key] = value
+    def getProperty(self, key):
+        if key == "voices":
+            return [_FakeVoice("v-fr", "French Voice", ["fr"]),
+                    _FakeVoice("v-en", "English Voice", ["en"])]
+        return self.props.get(key)
+    def say(self, text):
+        if self.fail: raise RuntimeError("SAPI5 boom")
+        self.said.append(text)
+    def runAndWait(self): self.ran = True
+    def stop(self): self.stopped = True
+
+class _FakeResult:
+    def __init__(self, returncode=0): self.returncode = returncode
+
+class TestSpeaker(unittest.TestCase):
+    def test_speaks_with_fresh_engine_each_time(self):
+        engines = []
+        def factory():
+            e = _FakeEngine(); engines.append(e); return e
+        sp = Speaker(engine_factory=factory, platform="win32")
+        self.assertTrue(sp.say("Hello Harish"))
+        self.assertTrue(sp.say("The time is 11:43 AM"))
+        self.assertEqual(len(engines), 2)  # fresh engine per utterance
+        for e in engines:
+            self.assertTrue(e.ran and e.stopped)
+            self.assertEqual(e.props.get("voice"), "v-en")  # English voice picked
+            self.assertEqual(e.props.get("rate"), 175)
+
+    def test_disabled_speaker_is_text_only(self):
+        sp = Speaker(enabled=False,
+                     engine_factory=lambda: (_ for _ in ()).throw(AssertionError("must not init")))
+        self.assertFalse(sp.say("quiet please"))
+
+    def test_pyttsx_failure_falls_back_to_powershell(self):
+        calls = []
+        def runner(cmd, **kw):
+            calls.append(cmd); return _FakeResult(0)
+        sp = Speaker(engine_factory=lambda: _FakeEngine(fail=True),
+                     runner=runner, platform="win32")
+        self.assertTrue(sp.say("It's working"))
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], "powershell")
+        self.assertIn("It''s working", calls[0][-1])  # quote escaped by doubling
+
+    def test_both_fail_warns_once_and_returns_false(self):
+        import io, contextlib
+        sp = Speaker(engine_factory=lambda: _FakeEngine(fail=True),
+                     runner=lambda cmd, **kw: _FakeResult(1), platform="win32")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertFalse(sp.say("one"))
+            self.assertFalse(sp.say("two"))
+        self.assertEqual(out.getvalue().count("voice warning"), 1)
+
+    def test_powershell_command_escaping_and_clamps(self):
+        cmd = _powershell_speech_command("a'b\nc; rm -rf", rate=9999, volume=5)
+        script = cmd[-1]
+        self.assertIn("a''b c; rm -rf", script)  # still inside the quoted string
+        self.assertIn("$s.Rate = 10", script)
+        self.assertIn("$s.Volume = 100", script)
+        self.assertEqual(cmd[:3], ["powershell", "-NoProfile", "-Command"])
+
+    def test_voice_test_wiring(self):
+        engines = []
+        def factory():
+            e = _FakeEngine(); engines.append(e); return e
+        sp = Speaker(engine_factory=factory, platform="win32")
+        self.assertTrue(sp.voice_test())
+        self.assertEqual(engines[0].said, ["Hello Harish, Jarvis online"])
+
+    def test_config_voice_out_default_true(self):
+        import json
+        cfg_path = os.path.join(os.path.dirname(__file__), "..", "config.json")
+        with open(cfg_path, encoding="utf-8") as f:
+            cfg = json.load(f)
+        self.assertTrue(cfg.get("voice_out", True))
 
 if __name__ == "__main__":
     unittest.main()

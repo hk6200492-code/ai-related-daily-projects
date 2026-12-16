@@ -3,7 +3,14 @@
 SpeechRecognition>=3.10
 PyAudio>=0.2.14
 pyttsx3>=2.90
-opencv-python>=4.8
 psutil>=5.9
 pyautogui>=0.9.54
-mediapipe>=0.10
+# Gesture/motion vision stack, pinned together on purpose:
+# MediaPipe 0.10.30+ / 1.x removed the legacy mp.solutions.hands API
+# JARVIS uses, so 0.10.21 is pinned (last line that still ships it,
+# Python 3.12 Windows wheel available). It requires numpy<2, so
+# numpy and OpenCV are pinned to compatible 1.x-era builds; newer
+# OpenCV (5.x) needs numpy>=2 and would break this combination.
+numpy==1.26.4
+opencv-python==4.9.0.80
+mediapipe==0.10.21

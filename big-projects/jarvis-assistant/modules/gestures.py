@@ -38,11 +38,43 @@ FINGERS = {
     "pinky": (PINKY_TIP, PINKY_PIP),
 }
 
-INSTALL_HINT = (
-    "Gesture control needs MediaPipe + OpenCV + pyautogui.\n"
-    "Install with: pip install mediapipe opencv-python pyautogui\n"
-    "(or run: pip install -r requirements.txt)"
+# Pinned because MediaPipe 0.10.30+ / 1.x removed the legacy
+# mp.solutions.hands API used below; 0.10.21 is the last release line
+# that still ships it (Python 3.12 Windows wheel available).
+# It also needs numpy<2, so OpenCV is pinned to a numpy-1.x build.
+MEDIAPIPE_PIN = "mediapipe==0.10.21"
+GESTURE_PIP_COMMAND = (
+    'py -3.12 -m pip install "mediapipe==0.10.21" '
+    '"numpy==1.26.4" "opencv-python==4.9.0.80" pyautogui'
 )
+INSTALL_HINT = (
+    "Gesture control needs MediaPipe 0.10.21 + OpenCV + pyautogui.\n"
+    "Newer MediaPipe removed the hand-tracking API JARVIS uses, "
+    "so install the pinned versions:\n"
+    f"  {GESTURE_PIP_COMMAND}\n"
+    "(or run: py -3.12 -m pip install -r requirements.txt)"
+)
+
+
+def mediapipe_solutions_error(mp):
+    """Return a friendly message if this MediaPipe lacks mp.solutions.
+
+    MediaPipe 0.10.30+ / 1.x removed the legacy solutions API, which
+    used to crash gesture mode with:
+        AttributeError: module 'mediapipe' has no attribute 'solutions'
+    Returns None when the API is present and usable.
+    """
+    solutions = getattr(mp, "solutions", None)
+    hands = getattr(solutions, "hands", None) if solutions is not None else None
+    if hands is None or not hasattr(hands, "Hands"):
+        version = getattr(mp, "__version__", "unknown")
+        return (
+            f"Your MediaPipe version ({version}) is too new for JARVIS "
+            "gesture control: it removed the mp.solutions hand-tracking "
+            "API. Please install the pinned version, then run gestures "
+            f"again:\n  {GESTURE_PIP_COMMAND}"
+        )
+    return None
 
 
 def _xy(point):
@@ -260,6 +292,9 @@ class GestureController:
             import pyautogui
         except ImportError:
             return INSTALL_HINT
+        version_error = mediapipe_solutions_error(mp)
+        if version_error:
+            return version_error
         pyautogui.FAILSAFE = True   # slam cursor to a corner to abort
         pyautogui.PAUSE = 0
         cap = cv2.VideoCapture(self.camera_index)

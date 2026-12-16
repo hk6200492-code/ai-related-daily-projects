@@ -106,7 +106,7 @@ motion sensitivity, snapshot folder, and `gestures` (sensitivity, pinch threshol
 | No voice output | `pip install pyttsx3`. Check speakers/volume. Or use `--no-voice-out`. |
 | Motion alerts too often | Increase `"min_area"` or `"cooldown_seconds"` in config.json. |
 | ModuleNotFoundError | Run `pip install -r requirements.txt` again inside the folder. |
-| Gesture control says install MediaPipe | `pip install mediapipe opencv-python pyautogui`. MediaPipe needs Python 3.9-3.12; if it fails, install Python 3.11/3.12. |
+| Gesture control says MediaPipe too new / no attribute solutions | Newer MediaPipe removed the hand API JARVIS uses. Run: `py -3.12 -m pip install "mediapipe==0.10.21" "numpy==1.26.4" "opencv-python==4.9.0.80" pyautogui` then `py -3.12 main.py --gestures`. Python 3.12 required for the pinned wheel. |
 | Cursor too jumpy / too slow | Edit `gestures` in config.json: lower `smoothing` = smoother; raise/lower `sensitivity` for travel speed. |
 | Pinch clicks by accident | Lower `pinch_threshold` in config.json (e.g. 0.35 -> 0.28). |
 

@@ -45,5 +45,7 @@ JARVIS SETUP - SIMPLE STEPS FOR HARISH
 IF SOMETHING FAILS:
 - No mic / PyAudio error: type  python main.py --text   (typing mode, always works)
 - Camera not found: close other camera apps, check Privacy settings.
-- Gesture install error: pip install mediapipe opencv-python pyautogui (Python 3.11/3.12 best)
+- Gesture error "mediapipe has no attribute solutions": your MediaPipe is too new.
+  Run: py -3.12 -m pip install "mediapipe==0.10.21" "numpy==1.26.4" "opencv-python==4.9.0.80" pyautogui
+  Then: py -3.12 main.py --gestures
 - python not recognized: reinstall Python with PATH tick, or use  py main.py

@@ -11,6 +11,7 @@
   },
   "notes_file": "data/notes.json",
   "user_name": "Harish",
+  "voice_out": true,
   "voice_rate": 175,
   "voice_volume": 0.9,
   "wake_word": "jarvis",
