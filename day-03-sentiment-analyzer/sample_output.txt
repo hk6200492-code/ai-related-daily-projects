@@ -1,0 +1,25 @@
+================================================================
+Day 03: Sentiment Analyzer  (lexicon NLP, from scratch)
+================================================================
+[OK ] Positive compound=+0.676  This phone is absolutely amazing, the camera is superb!
+[OK ] Negative compound=-0.672  Terrible battery life, it crashes every day. Worst purchase.
+[OK ] Positive compound=+0.452  The delivery was fast and the packaging was nice.
+[OK ] Negative compound=-0.556  Not good at all. The screen is slow and confusing.
+[OK ] Positive compound=+0.440  It is not bad for the price, fairly comfortable to use.
+[OK ] Neutral  compound=+0.000  The product arrived on Tuesday in a brown box.
+[OK ] Positive compound=+0.634  I love the smooth performance, highly recommend it!
+[OK ] Negative compound=-0.610  Very disappointing. Broke in one week, total waste of money.
+[OK ] Positive compound=+0.429  Customer support was helpful and quick to respond.
+[OK ] Positive compound=+0.266  The app is slightly slow but the design is beautiful.
+[OK ] Negative compound=-0.636  Horrible experience, rude staff and dirty tables.
+[OK ] Positive compound=+0.579  Good value, easy to set up and reliable so far.
+----------------------------------------------------------------
+Accuracy on 12 labeled reviews: 12/12 = 100%
+Label distribution: {'Positive': 7, 'Negative': 4, 'Neutral': 1}
+
+Try the tricky cases:
+  'This is good'                         -> Positive compound=+0.333  [('good', 2.0)]
+  'This is not good'                     -> Negative compound=-0.298  [('good', -1.7)]
+  'This is VERY good!!!'                 -> Positive compound=+0.494  [('good', 3.0)]
+  'This is not bad'                      -> Positive compound=+0.298  [('bad', 1.7)]
+  'Slightly slow, but beautiful'         -> Positive compound=+0.266  [('slow', -0.75), ('beautiful', 2.2)]
