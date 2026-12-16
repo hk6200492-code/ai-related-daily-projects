@@ -30,10 +30,20 @@ JARVIS SETUP - SIMPLE STEPS FOR HARISH
    Camera window opens. Move your hand. Green box + alert + snapshot saved.
    Press Q in camera window to stop.
 
-9. Type help to see all commands.
+9. Try gesture control (hand controls mouse). Type:
+   start gesture control
+   Point index finger = move mouse. Pinch thumb+index = click.
+   Hold pinch and move = drag. Two fingers up, move hand = scroll.
+   Open palm = pause. Fist = stop. (Or press Q in camera window.)
+   Sit 40-70 cm from camera, good light, hand fully in frame.
+   Safety: move cursor to screen corner to abort instantly.
+   First test without camera:  python main.py --gesture-test
+
+10. Type help to see all commands.
    Type exit to close JARVIS.
 
 IF SOMETHING FAILS:
 - No mic / PyAudio error: type  python main.py --text   (typing mode, always works)
 - Camera not found: close other camera apps, check Privacy settings.
+- Gesture install error: pip install mediapipe opencv-python pyautogui (Python 3.11/3.12 best)
 - python not recognized: reinstall Python with PATH tick, or use  py main.py

@@ -3,6 +3,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from modules.commands import CommandHandler
 from modules.motion import frame_diff_score, is_motion
 from modules.notes import NotesStore
+from modules.gestures import (classify_gesture, synthetic_landmarks, pinch_ratio,
+                              is_pinch, fingers_up, ExponentialSmoother, OneEuroFilter,
+                              CursorSmoother, map_to_screen, run_gesture_test)
 
 class TestCommands(unittest.TestCase):
     def setUp(self):
@@ -19,6 +22,12 @@ class TestCommands(unittest.TestCase):
         self.h.handle("exit"); self.assertTrue(self.h.should_exit)
     def test_motion_flag(self):
         self.h.handle("start motion detection"); self.assertTrue(self.h.start_motion)
+    def test_gesture_flag(self):
+        reply = self.h.handle("jarvis start gesture control")
+        self.assertTrue(self.h.start_gestures); self.assertIn("gesture", reply.lower())
+    def test_gesture_stop(self):
+        reply = self.h.handle("stop gesture control")
+        self.assertFalse(self.h.start_gestures); self.assertIn("fist", reply.lower())
     def test_note_flow(self):
         self.assertIn("Note saved", self.h.handle("note buy notebook"))
         self.assertIn("buy notebook", self.h.handle("show notes"))
@@ -39,6 +48,49 @@ class TestMotion(unittest.TestCase):
     def test_diff_score(self):
         changed, ratio = frame_diff_score([[0, 0]], [[100, 0]], threshold=25)
         self.assertEqual(changed, 1); self.assertEqual(ratio, 0.5)
+
+class TestGestures(unittest.TestCase):
+    def test_classify_all(self):
+        for g in ("point", "pinch", "scroll", "open_palm", "fist"):
+            self.assertEqual(classify_gesture(synthetic_landmarks(g)), g, g)
+    def test_unknown_short(self):
+        self.assertEqual(classify_gesture([(0, 0)] * 5), "unknown")
+        self.assertEqual(classify_gesture(None), "unknown")
+    def test_pinch_ratio(self):
+        self.assertTrue(is_pinch(synthetic_landmarks("pinch")))
+        self.assertFalse(is_pinch(synthetic_landmarks("open_palm")))
+        self.assertLess(pinch_ratio(synthetic_landmarks("pinch")),
+                        pinch_ratio(synthetic_landmarks("point")))
+    def test_fingers_up(self):
+        up = fingers_up(synthetic_landmarks("scroll"))
+        self.assertTrue(up["index"] and up["middle"])
+        self.assertFalse(up["ring"] or up["pinky"])
+    def test_exponential_smoother(self):
+        s = ExponentialSmoother(alpha=0.5)
+        self.assertEqual(s.update(0, 0), (0.0, 0.0))
+        self.assertEqual(s.update(100, 50), (50.0, 25.0))
+    def test_one_euro_smooths_jitter(self):
+        f = OneEuroFilter(min_cutoff=1.0, beta=0.0)
+        vals = [f.update(100 + (5 if i % 2 else -5), t=i * 0.033) for i in range(20)]
+        self.assertLess(max(vals[10:]) - min(vals[10:]), 10)
+    def test_cursor_smoother(self):
+        s = CursorSmoother()
+        x, y = s.update(500, 300, t=0.0)
+        self.assertEqual((x, y), (500.0, 300.0))
+        x2, _ = s.update(600, 300, t=0.033)
+        self.assertTrue(500 < x2 < 600)
+    def test_map_to_screen(self):
+        cx, cy = map_to_screen(0.5, 0.5, 1920, 1080)
+        self.assertTrue(900 < cx < 1020 and 500 < cy < 580)
+        # mirrored: hand at camera-left (x=0.1) -> cursor right side
+        rx, _ = map_to_screen(0.1, 0.5, 1920, 1080)
+        lx, _ = map_to_screen(0.9, 0.5, 1920, 1080)
+        self.assertGreater(rx, lx)
+        # clamped inside screen
+        ex, ey = map_to_screen(0.0, 1.0, 1920, 1080, sensitivity=3.0)
+        self.assertTrue(0 <= ex < 1920 and 0 <= ey < 1080)
+    def test_synthetic_selftest(self):
+        self.assertIn("Gesture logic OK", run_gesture_test())
 
 class TestNotes(unittest.TestCase):
     def test_reminders(self):
