@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+<rect width="100%" height="100%" fill="#1c1917"/>
+<text x="260.0" y="30" fill="#fef3c7" font-family="sans-serif" font-size="17" text-anchor="middle">House Price: Actual vs Predicted (lakh Rs)</text>
+<line x1="55.0" y1="465.0" x2="465.0" y2="55.0" stroke="#a8a29e" stroke-dasharray="5,4"/>
+<circle cx="308.1" cy="212.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="346.3" cy="176.6" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="214.7" cy="302.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="379.3" cy="131.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="295.5" cy="209.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="268.2" cy="243.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="269.4" cy="249.3" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="367.8" cy="134.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="295.9" cy="233.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="99.3" cy="414.6" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="90.8" cy="429.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="181.8" cy="339.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="176.2" cy="344.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="261.6" cy="257.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="261.9" cy="237.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="405.5" cy="116.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="379.7" cy="132.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="311.3" cy="209.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="337.7" cy="178.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="449.1" cy="72.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="169.8" cy="349.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="221.8" cy="314.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="142.0" cy="363.3" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="158.2" cy="351.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="346.8" cy="176.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="230.6" cy="276.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="232.9" cy="275.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="126.2" cy="380.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="330.2" cy="188.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="282.0" cy="226.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="130.3" cy="383.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="150.8" cy="361.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="445.8" cy="71.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="331.2" cy="184.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="90.8" cy="449.1" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="169.7" cy="344.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="278.3" cy="244.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="222.0" cy="292.5" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="233.5" cy="283.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="243.0" cy="262.6" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="430.1" cy="98.9" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="132.9" cy="383.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="292.5" cy="236.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="375.2" cy="140.3" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="246.2" cy="265.8" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="358.3" cy="152.4" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="159.3" cy="359.2" r="4" fill="#f59e0b" opacity="0.85"/>
+<circle cx="252.6" cy="271.7" r="4" fill="#f59e0b" opacity="0.85"/>
+<text x="260.0" y="508" fill="#d6d3d1" font-family="sans-serif" font-size="13" text-anchor="middle">Actual price</text>
+<text x="16" y="260.0" fill="#d6d3d1" font-family="sans-serif" font-size="13" text-anchor="middle" transform="rotate(-90 16 260.0)">Predicted price</text>
+</svg>
