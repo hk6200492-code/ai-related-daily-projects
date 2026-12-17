@@ -1,0 +1,15 @@
+Day 04: House Price Predictor (linear regression from scratch)
+Train houses: 192 | Test houses: 48
+Test metrics: {'MAE_lakh': 2.16, 'RMSE_lakh': 2.77, 'R2': 0.992}
+
+Feature influence (standardized weights, lakh INR):
+  sqft         +23.29
+  distance_km  -6.45
+  bedrooms     +6.36
+  age_years    -3.23
+  bathrooms    +2.90
+
+Sample predictions:
+  {'sqft': 1200, 'bedrooms': 3, 'bathrooms': 2, 'age_years': 5, 'distance_km': 6} -> Rs 55.58 lakh
+  {'sqft': 2600, 'bedrooms': 5, 'bathrooms': 4, 'age_years': 2, 'distance_km': 3} -> Rs 116.54 lakh
+  {'sqft': 750, 'bedrooms': 2, 'bathrooms': 1, 'age_years': 20, 'distance_km': 18} -> Rs 17.91 lakh
