@@ -1,0 +1,2 @@
+# No external packages needed — Python 3.8+ standard library only.
+# (Gradient descent, data generation and the SVG chart are all from scratch.)
