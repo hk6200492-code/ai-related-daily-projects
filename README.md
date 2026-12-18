@@ -12,7 +12,7 @@ SRM Institute of Science and Technology, Tiruchirappalli · Aspiring Data Analys
 [![Email](https://img.shields.io/badge/Email-hk6200492%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hk6200492@gmail.com)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Status](https://img.shields.io/badge/Streak-Day_04_of_30-success?style=flat-square)
+![Status](https://img.shields.io/badge/Streak-Day_05_of_30-success?style=flat-square)
 ![Tests](https://img.shields.io/badge/Every_Project-Unit_Tested-blue?style=flat-square)
 ![Commits](https://img.shields.io/badge/Per_Day-7%2B_Meaningful_Commits-orange?style=flat-square)
 
@@ -41,6 +41,7 @@ implemented **from scratch** so the maths is visible and explainable in an inter
 | 02 | [Customer Churn Predictor](day-02-customer-churn-predictor/) | ML Classification | Accuracy **81.0%** · Precision **69.4%** · Recall **48.1%** · F1 **0.568** |
 | 03 | [Sentiment Analyzer](day-03-sentiment-analyzer/) | NLP | **12/12** sample reviews correct · **13/13** unit tests pass |
 | 04 | [House Price Predictor](day-04-house-price-predictor/) | ML Regression | **R² 0.992** · MAE **₹2.16 lakh** · **9/9** unit tests pass |
+| 05 | [Sales Dashboard Generator](day-05-sales-dashboard-generator/) | Data Viz | **Rs 34.26 lakh** revenue · AOV **Rs 4,758** · **16/16** unit tests pass |
 
 ## 🏗 Big Projects (weekly builds)
 
@@ -59,9 +60,10 @@ implemented **from scratch** so the maths is visible and explainable in an inter
 | 02 | Customer Churn Predictor | ML Classification | ✅ Done |
 | 03 | Sentiment Analyzer | NLP | ✅ Done |
 | 04 | House Price Predictor | ML Regression | ✅ Done |
-| 05 | Sales Dashboard Generator | Data Viz | ⏳ Next |
+| 05 | Sales Dashboard Generator | Data Viz | ✅ Done |
+| 06 | LLM Prompt Playground (Ollama) | LLM Tools | ⏳ Next |
 
-**Streak:** 4 days · **Goal:** 30 days — full plan in [ROADMAP.md](ROADMAP.md)
+**Streak:** 5 days · **Goal:** 30 days — full plan in [ROADMAP.md](ROADMAP.md)
 
 ---
 
@@ -92,9 +94,9 @@ flowchart LR
 
 ```bash
 git clone https://github.com/hk6200492-code/ai-related-daily-projects.git
-cd ai-related-daily-projects/day-04-house-price-predictor
+cd ai-related-daily-projects/day-05-sales-dashboard-generator
 python main.py
-python -m unittest test_house_price_predictor -v
+python -m unittest test_sales_dashboard -v
 ```
 
 No API keys, no downloads — data is generated in code with a fixed seed,
@@ -110,6 +112,7 @@ ai-related-daily-projects/
 ├── day-02-customer-churn-predictor/
 ├── day-03-sentiment-analyzer/
 ├── day-04-house-price-predictor/
+├── day-05-sales-dashboard-generator/
 └── big-projects/
     ├── big-data-sales-analytics-pipeline/
     └── jarvis-assistant/
@@ -132,7 +135,7 @@ ai-related-daily-projects/
 
 ## 🔭 Future Scope
 
-Days 05–30 rotate through data viz, LLM tools (Ollama), recommenders, forecasting,
+Days 06–30 rotate through LLM tools (Ollama), recommenders, forecasting,
 anomaly detection, OCR, SQL generation, clustering, and a capstone ML app —
 see [ROADMAP.md](ROADMAP.md).
 
