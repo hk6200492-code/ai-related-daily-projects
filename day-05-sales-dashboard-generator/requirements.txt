@@ -1,0 +1,3 @@
+# Day 05 — Sales Dashboard Generator
+# No external packages required. Python 3.10+ standard library only.
+# Run: python main.py   |   Tests: python -m unittest test_sales_dashboard -v
