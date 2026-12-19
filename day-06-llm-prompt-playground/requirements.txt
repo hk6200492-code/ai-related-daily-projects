@@ -1,0 +1,2 @@
+# No third-party dependencies - Python 3 standard library only.
+# Optional: a local Ollama install (https://ollama.com) for --ollama mode.
