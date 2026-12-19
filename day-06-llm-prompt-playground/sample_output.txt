@@ -1,0 +1,41 @@
+================================================================
+DAY 06 - LLM PROMPT PLAYGROUND (offline-first, Ollama-ready)
+================================================================
+
+[WEAK] score 0/100  grade: D - rewrite recommended
+  prompt: tell me about sales...
+  breakdown: {'role': 0, 'task_verb': 0, 'context': 0, 'output_format': 0, 'constraints': 0, 'examples': 0, 'length': 0}
+  tip: Add a role, e.g. 'You are a data analyst.'
+  tip: Start the task with a clear verb (summarize, extract, classify...).
+  tip: Give context: audience, background, and why you need the answer.
+  tip: Specify the output format (JSON, table, bullets...).
+  tip: Add constraints: length limit, what to avoid, what to include only.
+  tip: Add one example input/output pair (few-shot) for tricky tasks.
+  tip: Aim for 20-220 words: enough detail, no rambling.
+
+[STRONG] score 100/100  grade: A - production-ready
+  prompt: You are a senior data analyst. Analyze the monthly sales data for a retail store in Tamil ...
+  breakdown: {'role': 15, 'task_verb': 15, 'context': 15, 'output_format': 20, 'constraints': 15, 'examples': 10, 'length': 10}
+
+A/B compare weak vs strong -> winner B (0 vs 100, margin 100)
+
+Rendered template:
+  You are a data analyst. Summarize 720 orders, Rs 34.26 lakh revenue for a store manager. Output format: 3 bullets. Use only the given numbers, maximum 80 words.
+  score: 83/100
+
+Few-shot prompt built:
+  Classify the review sentiment as Positive or Negative.
+  
+  Input: Delivery was fast and quality is superb
+  Output: Positive
+  
+  Input: Product broke in two days, very disappointed
+  Output: Negative
+  
+  Input: Average product, nothing special but works
+  Output:
+
+Mock LLM response:
+  [mock-offline] Received a 28-word prompt. Opening: 'You are a data analyst. Summarize 720 orders, Rs 34.26 lakh revenue for a store ...' Connect Ollama (--ollama) for a real local model response.
+
+Run with a real local model:  python main.py --ollama llama3.2
