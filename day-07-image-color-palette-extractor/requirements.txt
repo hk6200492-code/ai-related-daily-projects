@@ -1,0 +1,3 @@
+# Day 07 - Image Color Palette Extractor
+# No external dependencies: Python 3.10+ standard library only.
+# Optional, for real PNG/JPEG input instead of PPM: Pillow
