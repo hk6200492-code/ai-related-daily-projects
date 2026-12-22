@@ -1,0 +1,32 @@
+================================================================
+DAY 07 - IMAGE COLOR PALETTE EXTRACTOR
+K-Means clustering from scratch (K-Means++ seeding), stdlib only
+================================================================
+
+Sample image : synthetic sunset, 120x80 = 9,600 pixels
+Ground truth : 5 colour regions (sky / sunset / amber / field / shadow)
+
+Extracted palette (k=5, converged in 3 iterations):
+
+#  Swatch   Hex      RGB               Share    Name     Temp     Brightness
+------------------------------------------------------------------------------------
+1  ██████████#254078  (37, 64, 120)      34.0%   navy     cool     62/255
+2  ██████   #226534  (34, 101, 52)      20.0%   green    neutral  75/255
+3  █████    #EA580C  (234, 88, 12)      18.0%   orange   warm     123/255
+4  █████    #D97707  (217, 119, 7)      16.0%   amber    warm     136/255
+5  ████     #1C1917  (28, 25, 23)       12.0%   black    neutral  26/255
+
+Dominant colour : #254078 (navy, 34.0% of the image)
+Quantisation    : mean colour error 14.3 RGB units (5 colours replace 9,600 pixels)
+
+Elbow scan - how many colours does this image really need?
+  k=2  inertia=    17,719,290
+  k=3  inertia=    16,684,825
+  k=4  inertia=     6,747,907
+  k=5  inertia=     1,965,578  <- elbow: true palette size
+  k=6  inertia=     1,864,431
+  k=7  inertia=     1,688,190
+  k=8  inertia=     1,628,963
+
+Takeaway: clustering turns 9,600 raw pixels into 5 explainable
+colours - the same idea segments customers and products in analytics.
