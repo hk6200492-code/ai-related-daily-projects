@@ -12,7 +12,7 @@ SRM Institute of Science and Technology, Tiruchirappalli · Aspiring Data Analys
 [![Email](https://img.shields.io/badge/Email-hk6200492%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hk6200492@gmail.com)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Status](https://img.shields.io/badge/Streak-Day_06_of_30-success?style=flat-square)
+![Status](https://img.shields.io/badge/Streak-Day_07_of_30-success?style=flat-square)
 ![Tests](https://img.shields.io/badge/Every_Project-Unit_Tested-blue?style=flat-square)
 ![Commits](https://img.shields.io/badge/Per_Day-7%2B_Meaningful_Commits-orange?style=flat-square)
 
@@ -43,6 +43,7 @@ implemented **from scratch** so the maths is visible and explainable in an inter
 | 04 | [House Price Predictor](day-04-house-price-predictor/) | ML Regression | **R² 0.992** · MAE **₹2.16 lakh** · **9/9** unit tests pass |
 | 05 | [Sales Dashboard Generator](day-05-sales-dashboard-generator/) | Data Viz | **Rs 34.26 lakh** revenue · AOV **Rs 4,758** · **16/16** unit tests pass |
 | 06 | [LLM Prompt Playground](day-06-llm-prompt-playground/) | LLM Tools | Weak prompt **0/100** → strong prompt **100/100** · **15/15** unit tests pass |
+| 07 | [Image Color Palette Extractor](day-07-image-color-palette-extractor/) | Computer Vision | **5/5** ground-truth colours recovered exactly · **18/18** unit tests pass |
 
 ## 🏗 Big Projects (weekly builds)
 
@@ -63,9 +64,10 @@ implemented **from scratch** so the maths is visible and explainable in an inter
 | 04 | House Price Predictor | ML Regression | ✅ Done |
 | 05 | Sales Dashboard Generator | Data Viz | ✅ Done |
 | 06 | LLM Prompt Playground (Ollama) | LLM Tools | ✅ Done |
-| 07 | Image Color Palette Extractor | Computer Vision | ⏳ Next |
+| 07 | Image Color Palette Extractor | Computer Vision | ✅ Done |
+| 08 | Movie Recommender | Recommendation | ⏳ Next |
 
-**Streak:** 6 days · **Goal:** 30 days — full plan in [ROADMAP.md](ROADMAP.md)
+**Streak:** 7 days · **Goal:** 30 days — full plan in [ROADMAP.md](ROADMAP.md)
 
 ---
 
@@ -96,9 +98,9 @@ flowchart LR
 
 ```bash
 git clone https://github.com/hk6200492-code/ai-related-daily-projects.git
-cd ai-related-daily-projects/day-06-llm-prompt-playground
+cd ai-related-daily-projects/day-07-image-color-palette-extractor
 python main.py
-python -m unittest test_prompt_playground -v
+python -m unittest test_palette_extractor -v
 ```
 
 No API keys, no downloads — data is generated in code with a fixed seed,
@@ -116,6 +118,7 @@ ai-related-daily-projects/
 ├── day-04-house-price-predictor/
 ├── day-05-sales-dashboard-generator/
 ├── day-06-llm-prompt-playground/
+├── day-07-image-color-palette-extractor/
 └── big-projects/
     ├── big-data-sales-analytics-pipeline/
     └── jarvis-assistant/
@@ -129,6 +132,7 @@ ai-related-daily-projects/
 - **Explainability is a feature** — standardized weights, per-word sentiment evidence,
   and skill taxonomies make every output defensible (Day 01–04).
 - **Data quality must be counted, not assumed** — every ETL fix is reported with a number.
+- **Initialisation decides clustering quality** — K-Means++ seeding recovered all 5 true colours in 3 iterations (Day 07).
 
 ## 🎯 Interview Talking Points
 
@@ -138,7 +142,7 @@ ai-related-daily-projects/
 
 ## 🔭 Future Scope
 
-Days 07–30 rotate through LLM tools (Ollama), recommenders, forecasting,
+Days 08–30 rotate through LLM tools (Ollama), recommenders, forecasting,
 anomaly detection, OCR, SQL generation, clustering, and a capstone ML app —
 see [ROADMAP.md](ROADMAP.md).
 

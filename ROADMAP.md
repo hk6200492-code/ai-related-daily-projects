@@ -11,7 +11,7 @@ week covers NLP, ML, dashboards, LLM tools and data engineering.
 | 04 | ✅ House Price Predictor | ML Regression |
 | 05 | ✅ Sales Dashboard Generator | Data Viz |
 | 06 | ✅ LLM Prompt Playground (Ollama) | LLM Tools |
-| 07 | Image Color Palette Extractor | Computer Vision |
+| 07 | ✅ Image Color Palette Extractor | Computer Vision |
 | 08 | Movie Recommender (cosine similarity) | Recommendation |
 | 09 | Stock/Sales Forecaster | Forecasting |
 | 10 | Anomaly Detector (transactions) | Anomaly Detection |
